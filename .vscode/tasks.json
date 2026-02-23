@@ -1,0 +1,42 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build Quick Canvas (macOS)",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "tauri", "build"],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {}
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Open built app (macOS)",
+      "type": "shell",
+      "command": "open",
+      "args": ["${workspaceFolder}/src-tauri/target/release/bundle/macos/Quick Canvas.app"],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "silent",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Build and open app (macOS)",
+      "dependsOrder": "sequence",
+      "dependsOn": ["Build Quick Canvas (macOS)", "Open built app (macOS)"],
+      "group": "build"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quick Canvas</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <main class="canvas-wrap" id="canvas-wrap">
+        <div class="floating-toolbar" data-tauri-drag-region>
+          <button type="button" class="tool-btn" id="tool-select" title="Select (V)">◉</button>
+          <button type="button" class="tool-btn" id="tool-text" title="Add text (T)">T</button>
+        </div>
+        <div class="canvas-zoom" id="canvas-zoom">
+          <div class="canvas-backdrop" id="canvas-backdrop" data-tauri-drag-region></div>
+          <div id="canvas" class="canvas" data-tauri-drag-region></div>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
